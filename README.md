@@ -75,7 +75,7 @@ Point the registry's S3 storage at it (distribution, Harbor and GitLab's registr
 endpoint), sign with the client keys, and keep the bucket name. Instead of backend keys, rift can
 use an AWS role (IRSA, EKS Pod Identity, ECS task roles, EC2 instance profiles). The Helm chart in
 `deploy/helm/rift` runs two serving gateways and one compactor, so losing a gateway doesn't
-interrupt the registry. The image is `ghcr.io/olegnazarov23/rift:0.1.6`, for amd64 and arm64.
+interrupt the registry. The image is `ghcr.io/olegnazarov23/rift:0.1.7`, for amd64 and arm64.
 
 What the gateway does:
 
@@ -95,8 +95,8 @@ Running a pilot (Docker, Helm, registry settings, limits, leaving): [docs/PILOT.
 
 ## Status
 
-Early: version 0.1.6, which also fixes a GC bug in earlier versions that could lose blobs after a
-restart, so upgrade. Tested end to end with distribution 2.8, Harbor 2.14 and GitLab's registry
+Early: version 0.1.7. Versions before 0.1.6 have a GC bug that could lose blobs after a restart,
+so upgrade. Tested end to end with distribution 2.8, Harbor 2.14 and GitLab's registry
 4.41 (both metadata modes) on MinIO, and with distribution and GitLab's registry on AWS S3, driven
 from a laptop. Not yet run in-region at scale, and no outside security review yet. Only gzip
 layers are compacted, a cold read costs CPU, and one compactor works on a bucket at a time.

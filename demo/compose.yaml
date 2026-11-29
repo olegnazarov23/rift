@@ -21,7 +21,7 @@ services:
   # rift, in front of the bucket. Here a blob goes cold after 20 seconds untouched instead of 7
   # days, and compaction holds at most 1 GB of unpacked layers, which fits Docker on a laptop.
   rift:
-    image: ghcr.io/olegnazarov23/rift:0.1.6
+    image: ghcr.io/olegnazarov23/rift:0.1.7
     command: >-
       gateway --listen 0.0.0.0:9100 --backend http://s3:7070 --bucket registry
       --cold-after 20s --interval 20s --max-unpacked-mb 1024
