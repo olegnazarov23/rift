@@ -1576,10 +1576,10 @@ mod tests {
 
     #[test]
     fn serves_https() {
-        let rcgen::CertifiedKey { cert, key_pair } = rcgen::generate_simple_self_signed(vec!["localhost".into()]).unwrap();
+        let rcgen::CertifiedKey { cert, signing_key } = rcgen::generate_simple_self_signed(vec!["localhost".into()]).unwrap();
         let ssl = |key: Vec<u8>| tiny_http::SslConfig { certificate: cert.pem().into_bytes(), private_key: key };
         assert!(Server::https("127.0.0.1:0", ssl(b"not a key".to_vec())).is_err(), "a bad key is an error, not a panic");
-        let server = Server::https("127.0.0.1:0", ssl(key_pair.serialize_pem().into_bytes())).unwrap();
+        let server = Server::https("127.0.0.1:0", ssl(signing_key.serialize_pem().into_bytes())).unwrap();
         let addr = server.server_addr().to_ip().unwrap();
         let answer = thread::spawn(move || server.recv().unwrap().respond(Response::from_string("ok")).unwrap());
         let client = reqwest::blocking::Client::builder()
