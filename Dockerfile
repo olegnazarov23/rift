@@ -1,6 +1,6 @@
 # rift: built in the Rust image, shipped on distroless (glibc and CA roots; no shell or package
 # manager). Base images are pinned by digest; Dependabot proposes updates.
-FROM rust:1.100-slim-bookworm@sha256:7c7d4eb4d05b7781187a327809466cfddf29753f6defdc3d19a0e291951b7a37 AS build
+FROM rust:1.100-slim-bookworm@sha256:bb875b0f8ce726053e259034848c471840e96bfe591fd52556178ae9a05e6126 AS build
 # cargo-auditable records the dependency list in the binary, so SBOM tools and scanners see the crates
 RUN cargo install cargo-auditable --locked --version 0.7.7
 WORKDIR /src
